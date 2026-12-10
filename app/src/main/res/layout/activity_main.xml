@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1E1F22">
+
+    <LinearLayout
+        android:id="@+id/barra"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#2B2D31"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/titulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="middle"
+            android:singleLine="true"
+            android:text="@string/app_name"
+            android:textColor="#E6E6E6"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingStart="6dp" />
+
+        <Button
+            android:id="@+id/btnAbrir"
+            style="@style/BotonAcento"
+            android:text="Abrir" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <co.mojsoluciones.visorheic.VisorZoom
+            android:id="@+id/visor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/vacio"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="Toca «Abrir» para elegir fotos HEIC\no ábrelas desde tu explorador con «Abrir con»."
+            android:textColor="#9AA0A6"
+            android:textSize="15sp" />
+
+        <ProgressBar
+            android:id="@+id/cargando"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#2B2D31"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:textColor="#9AA0A6"
+        android:textSize="12sp" />
+
+    <HorizontalScrollView
+        android:id="@+id/acciones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#2B2D31"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="6dp">
+
+            <Button android:id="@+id/btnAnterior" style="@style/Boton" android:text="◀" />
+            <Button android:id="@+id/btnSiguiente" style="@style/Boton" android:text="▶" />
+            <Button android:id="@+id/btnRotar" style="@style/Boton" android:text="↻ Rotar" />
+            <Button android:id="@+id/btnGuardar" style="@style/Boton" android:text="Guardar JPG" />
+            <Button android:id="@+id/btnTodas" style="@style/Boton" android:text="Convertir todas" />
+            <Button android:id="@+id/btnCompartir" style="@style/Boton" android:text="Compartir" />
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>
